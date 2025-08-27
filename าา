@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>แอปตรวจแคลอรี่</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    input[type="text"] {
+      width: 300px;
+      padding: 10px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background-color: #3498db;
+      color: white;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔍 ตรวจสอบแคลอรี่อาหาร</h1>
+  <input type="text" id="searchInput" placeholder="พิมพ์ชื่ออาหาร...">
+
+  <table id="foodTable">
+    <thead>
+      <tr>
+        <th>ชื่ออาหาร</th>
+        <th>แคลอรี่ (kcal)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>ข้าวสวย</td><td>160</td></tr>
+      <tr><td>ข้าวเหนียว</td><td>250</td></tr>
+      <tr><td>ข้าวผัด</td><td>350</td></tr>
+      <tr><td>ข้าวมันไก่</td><td>400</td></tr>
+      <tr><td>ข้าวหมูแดง</td><td>450</td></tr>
+      <tr><td>ข้าวแกงเขียวหวาน</td><td>500</td></tr>
+      <tr><td>ข้าวกะเพราไก่</td><td>420</td></tr>
+      <tr><td>ข้าวไข่เจียว</td><td>380</td></tr>
+      <tr><td>ข้าวต้มหมู</td><td>280</td></tr>
+      <tr><td>ข้าวคลุกกะปิ</td><td>390</td></tr>
+      <tr><td>ขนมจีนแกงเขียวหวาน</td><td>460</td></tr>
+      <tr><td>ก๋วยเตี๋ยวเรือ</td><td>300</td></tr>
+      <tr><td>ก๋วยเตี๋ยวต้มยำ</td><td>350</td></tr>
+      <tr><td>ก๋วยเตี๋ยวแห้ง</td><td>320</td></tr>
+      <tr><td>ส้มตำไทย</td><td>120</td></tr>
+      <tr><td>ส้มตำปูปลาร้า</td><td>150</td></tr>
+      <tr><td>ไก่ทอด</td><td>290</td></tr>
+      <tr><td>หมูทอด</td><td>310</td></tr>
+      <tr><td>หมูปิ้ง</td><td>220</td></tr>
+      <tr><td>ไก่ย่าง</td><td>250</td></tr>
+      <tr><td>ต้มยำกุ้ง</td><td>180</td></tr>
+      <tr><td>แกงส้ม</td><td>140</td></tr>
+      <tr><td>แกงเขียวหวานไก่</td><td>320</td></tr>
+      <tr><td>แกงมัสมั่น</td><td>400</td></tr>
+      <tr><td>ผัดไทย</td><td>450</td></tr>
+      <tr><td>ผัดซีอิ๊ว</td><td>420</td></tr>
+      <tr><td>ผัดกะเพรา</td><td>380</td></tr>
+      <tr><td>ไข่ดาว</td><td>90</td></tr>
+      <tr><td>ไข่เจียว</td><td>180</td></tr>
+      <tr><td>ไข่ต้ม</td><td>70</td></tr>
+      <tr><td>ไข่ลวก</td><td>60</td></tr>
+      <tr><td>ปลาทอด</td><td>280</td></tr>
+      <tr><td>ปลานึ่ง</td><td>180</td></tr>
+      <tr><td>ปลาย่าง</td><td>200</td></tr>
+      <tr><td>ยำวุ้นเส้น</td><td>220</td></tr>
+      <tr><td>ยำรวมมิตร</td><td>250</td></tr>
+      <tr><td>ลาบหมู</td><td>300</td></tr>
+      <tr><td>น้ำตกหมู</td><td>280</td></tr>
+      <tr><td>ซุปหน่อไม้</td><td>100</td></tr>
+      <tr><td>ขนมครก</td><td>200</td></tr>
+      <tr><td>ขนมถ้วย</td><td>180</td></tr>
+      <tr><td>ขนมชั้น</td><td>150</td></tr>
+      <tr><td>กล้วยบวชชี</td><td>250</td></tr>
+      <tr><td>ลอดช่อง</td><td>300</td></tr>
+      <tr><td>ไอศกรีมกะทิ</td><td>220</td></tr>
+      <tr><td>น้ำอัดลม</td><td>140</td></tr>
+      <tr><td>น้ำผลไม้</td><td>120</td></tr>
+      <tr><td>กาแฟเย็น</td><td>180</td></tr>
+      <tr><td>ชาเย็น</td><td>200</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const table = document.getElementById('foodTable');
+    const rows = table.getElementsByTagName('tr');
+
+    searchInput.addEventListener('keyup', function () {
+      const filter = searchInput.value.toLowerCase();
+      for (let i = 1; i < rows.length; i++) {
+        const td = rows[i].getElementsByTagName('td')[0];
+        if (td) {
+          const txtValue = td.textContent || td.innerText;
+          rows[i].style.display = txtValue.toLowerCase().includes(filter) ? '' : 'none';
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
